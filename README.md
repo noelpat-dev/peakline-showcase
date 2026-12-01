@@ -8,7 +8,7 @@
 ![Source](https://img.shields.io/badge/source-private%20%C2%B7%20on%20request-lightgrey)
 
 <p align="center">
-  <a href="https://github.com/noelpat-dev/peakline-showcase/releases/download/promo-v1/peakline-promo-16x9.mp4"><img src="media/00-promo.gif" width="100%" alt="Peakline promo: a training session draws a topographic map, one contour per set. The last set is a new best, the summit turns alpenglow, and the map rises into a mountain." /></a>
+  <a href="https://github.com/noelpat-dev/peakline-showcase/releases/download/promo-v1/peakline-promo-16x9.mp4"><img src="media/00-promo.jpg" width="100%" alt="Peakline promo: a training session draws a topographic map, one contour per set. The last set is a new best, the summit turns alpenglow, and the map rises into a mountain." /></a>
 </p>
 <p align="center"><sub><b>The 15-second promo.</b> Every logged set draws one contour of the map. The last set is a new best, so the summit takes the alpenglow and the map rises into the mountain you climbed. Drawn entirely in code and rendered frame by frame. Watch the full-quality MP4 in <a href="https://github.com/noelpat-dev/peakline-showcase/releases/download/promo-v1/peakline-promo-16x9.mp4">16:9</a> or <a href="https://github.com/noelpat-dev/peakline-showcase/releases/download/promo-v1/peakline-promo-9x16.mp4">9:16 vertical</a>.</sub></p>
 
@@ -25,24 +25,24 @@
 
 **[▶ Watch the full walkthrough (about 4 minutes, MP4)](https://github.com/noelpat-dev/peakline-showcase/releases/download/v1.0/peakline-demo.mp4)**. It's recorded on the iPhone 17 simulator with synthetic demo data (six weeks of Push/Pull/Legs), never personal training data.
 
-Or skim the parts that interest you (each clip loops, played faster than real time):
+Select a screenshot to play its clip.
 
 | | |
 | --- | --- |
 | **Today** | **Workout Preview** |
-| <img src="media/01-today.gif" width="260" alt="Today" /> | <img src="media/02-preview.gif" width="260" alt="Workout Preview" /> |
+| <a href="media/01-today.gif"><img src="media/01-today.png" width="260" alt="Play the Today clip" /></a> | <a href="media/02-preview.gif"><img src="media/02-preview.png" width="260" alt="Play the Workout Preview clip" /></a> |
 | The day as a trail: summit conditions and readiness, today's route, camp supplies (sleep, water, fuel), the week and your altitude. | The session as a route line. Switch Full, Quick or Recovery and the trail changes length. Each exercise row has one control for its grip and actions. |
 | **Live logger** | **Today's route** |
-| <img src="media/03-live-logger.gif" width="260" alt="Live logger" /> | <img src="media/04-route.gif" width="260" alt="Today's route" /> |
+| <a href="media/03-live-logger.gif"><img src="media/03-live-logger.png" width="260" alt="Play the Live logger clip" /></a> | <a href="media/04-route.gif"><img src="media/04-route.png" width="260" alt="Play the Today's route clip" /></a> |
 | One exercise on a contour map. Adjust the weight and reps scales, log the set, and a new best is flagged. Rest runs as a sun crossing the sky, then hands straight over to the next exercise. | The whole session at a glance, with “start this one now” when a machine is free. |
 | **Finish and Sundown** | **History** |
-| <img src="media/05-sundown.gif" width="260" alt="Finish and Sundown" /> | <img src="media/06-history.gif" width="260" alt="History" /> |
+| <a href="media/05-sundown.gif"><img src="media/05-sundown.png" width="260" alt="Play the Finish and Sundown clip" /></a> | <a href="media/06-history.gif"><img src="media/06-history.png" width="260" alt="Play the History clip" /></a> |
 | Finish early without losing track of what was skipped, rate the climb, and see the summary with its new bests. | A month ridge with PR flags, attendance, highlights, and an editable session detail with inline Repeat and Save as template. |
 | **Coach and Progress** | **Sleep and recovery** |
-| <img src="media/07-coach-progress.gif" width="260" alt="Coach and Progress" /> | <img src="media/08-sleep.gif" width="260" alt="Sleep and recovery" /> |
+| <a href="media/07-coach-progress.gif"><img src="media/07-coach-progress.png" width="260" alt="Play the Coach and Progress clip" /></a> | <a href="media/08-sleep.gif"><img src="media/08-sleep.png" width="260" alt="Play the Sleep and recovery clip" /></a> |
 | Explainable guidance (“Push as planned today”, with the evidence and its confidence), progress charts and a PR timeline. | Overnight history, sleep window, naps and the guide's notes, feeding readiness. |
 | **Splits** | **Privacy and backup** |
-| <img src="media/09-splits.gif" width="260" alt="Splits" /> | <img src="media/10-privacy.gif" width="260" alt="Privacy and backup" /> |
+| <a href="media/09-splits.gif"><img src="media/09-splits.png" width="260" alt="Play the Splits clip" /></a> | <a href="media/10-privacy.gif"><img src="media/10-privacy.png" width="260" alt="Play the Privacy and backup clip" /></a> |
 | The active programme and its training days, with per-exercise targets you can edit. | Local-first by default. The optional encrypted backup is explained in plain language, and there's a Lock Screen details switch. |
 
 ## What makes Peakline different
@@ -71,7 +71,7 @@ Around the loop: editable Push/Pull/Legs/Upper/Lower rotations (**Splits**), an 
 - **Performance as a feature.** A scripted acceptance verifier measures route timing, warm-cache reuse, duplicate refreshes and unsafe synchronous SwiftData access, with explicit budgets.
 - **Encrypted backup designed against a real threat model.** Two immutable backup slots per user and a pointer flipped by compare-and-swap in the Firestore security rules, so a half-finished upload can never replace a good backup. There's a one-a-minute write limit that no client can reset, verified-email and recent-sign-in checks enforced server-side, and an authenticated (AES-GCM AAD) header with the record counts inside the ciphertext. Account deletion is resumable and leaves an irreversible tombstone. All of this runs on Firebase's free plan: no Cloud Functions, so the security rules are the server.
 - **Security-audited.** A structured 27-finding audit of the backup, account and on-device data paths was worked through in four rounds and re-reviewed until it was signed off, backed by 122 emulator tests of the security rules.
-- **Tested where it matters.** 1,000+ unit tests (coaching, workout reliability, backup and restore, migrations, imports) and 115 UI tests covering the main journeys, lifecycle and navigation. GitHub Actions runs the unit suite, a performance smoke test and strict-concurrency diagnostics.
+- **Tested where it matters.** 1,000+ unit tests (coaching, workout reliability, backup and restore, migrations, imports) and 115 UI tests covering the main journeys, lifecycle and navigation. Daily Linux checks enforce project rules. Weekly Linux checks run the Swift logic suite, hook tests, Firestore emulator tests and dependency audit. The manual macOS workflow runs selected or full unit tests and a functional startup, Coach, Preview and logger smoke test. Complete strict-concurrency checks are optional. Route timing has a separate simulator verifier.
 - **Accessible by default.** Dynamic Type-backed typography, 44-point controls, VoiceOver labels and focus handling, and Reduce Motion and Reduce Transparency fallbacks for every animation.
 
 ## Architecture
@@ -97,13 +97,13 @@ Optional edges ────────── Firebase Auth + Firestore (encrypt
 | Backup | Firebase Auth + Cloud Firestore (Spark plan), client-side AES-GCM encryption |
 | Health | Optional HealthKit bridge |
 | Testing | XCTest unit and UI tests, Firestore emulator rules tests (Node) |
-| CI | GitHub Actions on macOS |
+| CI | Scheduled Linux checks and an on-demand macOS build and test workflow |
 
 ## Selected source
 
 A few files from the private repository, chosen to show the engineering approach. They're excerpts, so they won't build on their own.
 
-<!-- SAMPLES -->
+[Browse the eight source excerpts and their original revisions](samples/README.md).
 
 ## Timeline
 
